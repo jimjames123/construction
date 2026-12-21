@@ -83,3 +83,11 @@ section article h2,#about h2{font:700 1.5em/1.2 'Roboto Condensed',sans-serif;ma
 .banner{height:54vw}
 nav.open{align-items:start}
 }
+@media(max-width:800px){
+  .brand span{max-width:7em;line-height:1;font-size:clamp(14px,4vw,19px)}
+  .feature .cta{font-size:clamp(13px,3.9vw,16px);padding-inline:10px}
+}
+@media(max-width:360px){
+  .contact{padding:7px 5px}
+  #toggle{padding-left:8px}
+}
