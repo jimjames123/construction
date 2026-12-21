@@ -1,0 +1,54 @@
+---
+import '@fontsource/anton/latin-400.css'
+import '@fontsource/roboto-condensed/latin-400.css'
+import '@fontsource/roboto-condensed/latin-700.css'
+import '../style.css'
+const copy = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.'
+const projects = ['Hillside Residence','Central Office Park','Highland Road']
+const services = ['Site preparation','Foundations & structures','General construction','Renovation & finishing']
+const process = [['Planning','We review your brief, survey the site and agree on a budget and schedule.'],['Construction','Our site team coordinates trades, materials and quality checks at each stage.'],['Handover','We walk through the finished work together and resolve any outstanding items.']]
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Buildora | Construction & Civil Works</title>
+<meta name="description" content="Explore Buildora’s residential, commercial and civil construction services and projects."/>
+</head>
+<body>
+<main>
+<div class="hero" id="home">
+<header>
+<a class="brand" href="#home"><svg width="36" height="34" viewBox="0 0 36 34" fill="#ff721d" aria-hidden="true"><path d="M0 27 15 2h8L4 33zm10 4L22 11h7L17 31zm11 0 6-10h6l3 6h-6l-2 4z"/></svg>Buildora</a>
+<nav id="menu"><a href="#services">Services ↓︎</a><a href="#projects">Projects</a><a href="#about">About us</a><a href="#process">Process</a></nav>
+<a class="contact" href="#contact">Contact us</a>
+<button id="toggle" aria-controls="menu" aria-expanded="false">Menu</button>
+</header>
+<div class="intro">
+<span class="tag"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m3 19 10-10 3 3L6 22zM9 5l5-3 8 8-4 4z"/></svg>Construction You Can Trust</span>
+<h1>Precision built<br/>foundations that<br/>endure</h1>
+<p>We turn ideas into durable, high-quality structures<br/> designed to stand the test of time.</p>
+<div class="actions"><a class="cta" href="#contact">Build with us <b>»</b></a><a class="play" href="#process"><span><svg width="14" height="16" viewBox="0 0 14 16"><path d="M2 1L13 8 2 15Z"/></svg></span>Our process</a></div>
+</div>
+<aside><svg width="28" height="28" viewBox="0 0 28 28">{Array.from({length:9},(_,i)=><path transform={`rotate(${40*i} 14 14)`} d="M14 0l1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/>)}</svg><p>Built to last. Complete construction services by <strong>Buildora</strong></p><a href="#services">Read more ↗︎</a></aside>
+<a class="team" href="#about"><div>Meet our team <span>↗︎</span></div><img src="/0.webp" alt="Engineer in a hard hat"/></a>
+</div>
+<section id="services"><h2>Our services</h2><div>{services.map((name,i)=><details open={i===0}><summary><small>0{i+1}</small>{name}</summary><p>{copy}</p></details>)}</div></section>
+<section id="projects"><h2>Selected projects</h2><div class="grid">{projects.map((name,i)=><article><img loading="lazy" src={`/${i+1}.webp`} alt={name}/><h3>{name}</h3><p>{copy}</p></article>)}</div></section>
+<section id="about"><img loading="lazy" src="/0.webp" alt="Site engineer"/><div><h2>About Buildora</h2><p>{copy}</p><h3>Our team</h3><p>{copy}</p><a href="#contact">Contact us ↗︎</a></div></section>
+<section id="process"><h2>Our process</h2><div class="grid">{process.map(([name,desc],i)=><article><small>0{i+1}</small><h3>{name}</h3><p>{desc}</p></article>)}</div></section>
+</main>
+<footer id="contact"><h2>Build with us</h2><a class="cta" href="mailto:hello@buildora.example">hello@buildora.example ↗︎</a><a href="#home">Back to top ↑</a></footer>
+<script>
+const toggle = document.querySelector('#toggle')!
+const menu = document.querySelector('nav')!
+function show(open:boolean){
+  menu.classList.toggle('open',open)
+  toggle.setAttribute('aria-expanded',String(open))
+  toggle.textContent=open?'Close':'Menu'
+}
+toggle.addEventListener('click',()=>show(!menu.classList.contains('open')))
+menu.addEventListener('click',()=>show(false))
+document.addEventListener('keydown',e=>{if(e.key==='Escape')show(false)})
+</script>
+</body></html>

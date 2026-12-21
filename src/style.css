@@ -1,0 +1,71 @@
+*{box-sizing:border-box}
+body{margin:0;color:#211a10;font:clamp(16px,1.36vw,24px)/1.45 'Roboto Condensed',sans-serif}
+a{color:inherit;text-decoration:none}
+a:hover,summary:hover{color:#aa3900}
+.hero{background:#bee3ff url(/site.webp) center top/cover no-repeat;height:66.66vw;position:relative;padding:0 5.6vw;font-size:1.36vw}
+header,nav,.brand,.actions,.cta,.play,.tag,footer{display:flex;align-items:center}
+header{justify-content:space-between;height:7.2vw;border-bottom:1px solid #2222;position:relative;z-index:2}
+header,.actions,aside a,footer a{text-transform:uppercase;font-weight:bold;font-size:1.22vw}
+.brand{font-size:2vw;gap:.6vw}
+.brand svg{width:3vw}
+nav{gap:3vw}
+.contact{border:1px solid;padding:.8vw 2.3vw}
+#toggle{display:none}
+.intro,aside{margin-top:4.8vw}
+.tag{border:1px solid #2224;border-radius:40px;width:fit-content;padding:.56vw 1.25vw;font-size:1.16vw;gap:.6vw}
+h1,h2{font:400 5.05vw/1.07 Anton,sans-serif;text-transform:uppercase;margin:1.35vw 0;letter-spacing:-.02em}
+.actions{gap:1.7vw;margin-top:1.9vw}
+.cta{background:#fd6818;color:white;height:4vw;padding:0 1.55vw;gap:1vw}
+.cta:hover{background:#bd4200;color:white}
+.cta b{font:2.2em/1 Arial}
+.play{gap:.8vw;font-size:1.1vw}
+.play:before{content:'';height:2.6vw;border-left:1px solid #2225;margin-right:.9vw}
+.play span{display:grid;place-items:center;width:4vw;height:4vw;border-radius:50%;border:1px solid}
+aside{position:absolute;top:7.2vw;right:5.6vw;width:15vw;font-size:1.58vw;line-height:1.2}
+aside p{margin:.65vw 0}
+aside a,#about a{border-bottom:1px solid}
+.team{position:absolute;bottom:0;right:5.6vw;width:21vw;background:white;font-size:1.55vw}
+.team div{display:flex;justify-content:space-between;border-bottom:1px solid #ddd;padding:.7vw 1.3vw}
+img{display:block;width:100%}
+.team img{height:11vw;object-fit:cover;object-position:center top;margin-top:1vw}
+section,footer{padding:6vw 5.6vw}
+section p{max-width:54ch;color:#554f47}
+h2{font-size:clamp(36px,4vw,90px);margin:0 0 3vw}
+#services,#about{display:grid;grid-template-columns:40% 1fr;gap:5vw}
+details{border-top:1px solid #bbb;padding:1em 0}
+summary,h3{font-size:1.5em;font-weight:bold;cursor:pointer;list-style:none}
+summary:after{content:'+';float:right}
+details[open] summary:after{content:'−'}
+small{color:#c44900;margin-right:1em}
+#projects,#process{background:#f5f4ef}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2vw}
+h3{cursor:auto;margin:.7em 0 0}
+article p{margin:.5em 0}
+#about{align-items:center}
+footer{background:#201b13;color:white;justify-content:space-between}
+footer h2{margin:0}
+@media(max-width:800px){
+.hero{height:auto;min-height:calc(385px + 75vw);background:linear-gradient(#badefc 385px,transparent 470px),url(/site.webp) 62% bottom/auto 78vw no-repeat}
+header{height:70px;font-size:13px}
+.brand{font-size:20px;gap:6px}
+.brand svg{width:28px}
+.contact{margin-left:auto;padding:8px 12px}
+#toggle{display:block;font:inherit;text-transform:uppercase;background:none;border:none;padding:12px 0 12px 15px}
+nav{display:none;position:absolute;top:100%;background:white;width:100%;padding:22px;gap:20px}
+nav.open{display:grid}
+aside,.team{display:none}
+.intro{margin-top:28px;font-size:16px}
+.tag{font-size:13px;padding:6px 12px;gap:7px}
+h1{font-size:min(10.5vw,64px);margin:18px 0}
+.actions,.play,footer a{font-size:13px;gap:10px}
+.cta{height:44px;padding:0 16px;gap:10px}
+.play span{width:42px;height:42px}
+.play:before{height:28px}
+#services,#about,.grid,footer{display:grid;grid-template-columns:1fr;gap:26px}
+section,footer{padding:48px 6vw}
+h2{margin-bottom:20px}
+#about img{max-width:370px}
+}
+@media(max-width:480px){.hero{min-height:calc(426px + 72vw);background-size:auto,auto 77vw;background-image:linear-gradient(#badefc 415px,transparent 495px),url(/site.webp)}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media(min-width:481px) and (max-width:800px){.hero{min-height:calc(505px + 75vw);background-image:linear-gradient(#badefc 505px,transparent 595px),url(/site.webp)}}
