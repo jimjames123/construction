@@ -69,3 +69,17 @@ h2{margin-bottom:20px}
 @media(max-width:480px){.hero{min-height:calc(426px + 72vw);background-size:auto,auto 77vw;background-image:linear-gradient(#badefc 415px,transparent 495px),url(/site.webp)}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media(min-width:481px) and (max-width:800px){.hero{min-height:calc(505px + 75vw);background-image:linear-gradient(#badefc 505px,transparent 595px),url(/site.webp)}}
+.inner{background:#bee3ff;padding:0 5.6vw}
+.inner header{border:none}
+[aria-current=page]{text-decoration:underline;text-decoration-color:#fb6712;text-decoration-thickness:3px;text-underline-offset:6px}
+section h1{font-size:clamp(40px,5vw,96px);margin:0 0 3vw}
+section article h2,#about h2{font:700 1.5em/1.2 'Roboto Condensed',sans-serif;margin:.7em 0 0;text-transform:none;letter-spacing:0}
+.feature{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6vw}
+.feature small{display:block;text-transform:uppercase;font-weight:bold;margin-bottom:1em}
+.feature a{display:inline-flex;font-weight:bold;text-transform:uppercase;font-size:1rem}
+.banner{height:27vw;object-fit:cover;object-position:50% 68%}
+@media(max-width:800px){
+.feature{grid-template-columns:1fr}
+.banner{height:54vw}
+nav.open{align-items:start}
+}

@@ -1,0 +1,9 @@
+---
+import Site from '../layouts/Site.astro'
+const copy = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.'
+const services = ['Site preparation','Foundations & structures','General construction','Renovation & finishing']
+---
+<Site title="Services">
+<section id="services"><h1>Our services</h1><div>{services.map((name,i)=><details open={i===0}><summary><small>0{i+1}</small>{name}</summary><p>{copy}</p></details>)}</div></section>
+<img class="banner" src="/site.webp" alt=""/>
+</Site>

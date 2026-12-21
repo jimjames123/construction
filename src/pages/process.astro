@@ -1,0 +1,8 @@
+---
+import Site from '../layouts/Site.astro'
+const process = [['Planning','We review your brief, survey the site and agree on a budget and schedule.'],['Construction','Our site team coordinates trades, materials and quality checks at each stage.'],['Handover','We walk through the finished work together and resolve any outstanding items.']]
+---
+<Site title="Our process">
+<section id="process"><h1>Our process</h1><div class="grid">{process.map(([name,desc],i)=><article><small>0{i+1}</small><h2>{name}</h2><p>{desc}</p></article>)}</div></section>
+<img class="banner" src="/3.webp" alt=""/>
+</Site>

@@ -1,0 +1,47 @@
+---
+import '@fontsource/anton/latin-400.css'
+import '@fontsource/roboto-condensed/latin-400.css'
+import '@fontsource/roboto-condensed/latin-700.css'
+import '../style.css'
+const {title, home=false} = Astro.props
+const links = [['/', 'Home'], ['/services/', 'Services'], ['/projects/', 'Projects'], ['/about/', 'About us'], ['/process/', 'Process']]
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>{title} | Buildora</title>
+<meta name="description" content="Explore Buildora’s residential, commercial and civil construction services and projects."/>
+</head>
+<body>
+<main>
+<div class={home ? "hero" : "inner"} id="home">
+<header>
+<a class="brand" href="/"><svg width="36" height="34" viewBox="0 0 36 34" fill="#ff721d" aria-hidden="true"><path d="M0 27 15 2h8L4 33zm10 4L22 11h7L17 31zm11 0 6-10h6l3 6h-6l-2 4z"/></svg>Buildora</a>
+<nav id="menu">
+  {links.map(([href,label]) => <a href={href} aria-current={Astro.url.pathname===href ? 'page':undefined}>{label}</a>)}
+</nav>
+<a class="contact" href="/contact/">Contact us</a>
+<button id="toggle" aria-controls="menu" aria-expanded="false">Menu</button>
+</header>
+{home && <slot name="hero"/>}
+</div>
+<slot/>
+</main>
+<footer>
+  {home || title !== 'Contact us' ? <><h2>Build with us</h2><a class="cta" href="/contact/">Contact us ↗︎</a></> : <h2>Buildora</h2>}
+  <a href="/">Home ↗︎</a>
+</footer>
+<script>
+const toggle = document.querySelector('#toggle')!
+const menu = document.querySelector('nav')!
+function show(open:boolean){
+  menu.classList.toggle('open',open)
+  toggle.setAttribute('aria-expanded',String(open))
+  toggle.textContent=open?'Close':'Menu'
+}
+toggle.addEventListener('click',()=>show(!menu.classList.contains('open')))
+menu.addEventListener('click',()=>show(false))
+document.addEventListener('keydown',e=>{if(e.key==='Escape')show(false)})
+</script>
+</body></html>
